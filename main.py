@@ -288,8 +288,8 @@ def AlliFFbuild_voice_ping(uid: str, region_id: int, voice_port: int, session_id
 _VOICE_CUSTOM_MAGIC = bytes.fromhex('feffffff04b50001')
 
 
-def AlliFFbuild_voice_custom(uid: str, region_id: int, mcu_ip: str = None, uuid_str: str = "f687ba460e-9b6b8bc39",
-                            device_id: str = "F76F648CCFA3AAE897", region_prefix: str = "PK") -> bytes:
+def AlliFFbuild_voice_custom(uid: str, region_id: int, mcu_ip: str = None, uuid_str: str = "f687ba5c-dc82-460e-9b61-137c33b8bc39",
+                            device_id: str = "FFD58FB4F76F648C2A5E21EBCFA3AAE81B4C9B7D97", region_prefix: str = "PK") -> bytes:
     uid_str = uid.zfill(11)
     uid_last3 = uid_str[-3:].encode()
     region_str = f"{region_prefix}_{region_id}".encode()
