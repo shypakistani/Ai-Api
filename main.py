@@ -260,7 +260,7 @@ def _make_voice_packet(pkt_type: int, region_id: int, uid: str) -> bytes:
     return struct.pack('>I', len(RAW)) + bytes(RAW)
 
 
-def AlliFFbuild_voice_auth(uid: str, region_id: int, voice_port: int, region_prefix: str = "ME") -> bytes:
+def AlliFFbuild_voice_auth(uid: str, region_id: int, voice_port: int, region_prefix: str = "PK") -> bytes:
     base = bytearray(bytes.fromhex(_VOICE_BASE_HEX))
     base[4] = 0x07
 
@@ -289,7 +289,7 @@ _VOICE_CUSTOM_MAGIC = bytes.fromhex('feffffff04b50001')
 
 
 def AlliFFbuild_voice_custom(uid: str, region_id: int, mcu_ip: str = None, uuid_str: str = "f687ba460e-9b6b8bc39",
-                            device_id: str = "F76F648CCFA3AAE897", region_prefix: str = "ME") -> bytes:
+                            device_id: str = "F76F648CCFA3AAE897", region_prefix: str = "PK") -> bytes:
     uid_str = uid.zfill(11)
     uid_last3 = uid_str[-3:].encode()
     region_str = f"{region_prefix}_{region_id}".encode()
@@ -404,7 +404,7 @@ def AlliFFbuild_squad_open(key, iv):
         1: 1,
         2: {
             2: '\u0001', 3: 1, 4: 3, 5: 'ar',
-            8: {1: 'IDC4', 2: 145, 3: 'ME'},
+            8: {1: 'IDC4', 2: 145, 3: 'PK'},
             9: 1,
             10: '01030407090a0b12191a201d2729',
             11: 1, 13: 1,
@@ -427,7 +427,7 @@ def AlliFFbuild_squad_change(size, target_uid, key, iv):
 
 
 def AlliFFbuild_squad_invite(size, target_uid, key, iv):
-    fields = {1: 2, 2: {1: int(target_uid), 2: "ME", 4: int(size)}}
+    fields = {1: 2, 2: {1: int(target_uid), 2: "PK", 4: int(size)}}
     return AlliFFgenerate_packet(AlliFFcreate_proto(fields).hex(), '0515', key, iv)
 
 
@@ -436,7 +436,7 @@ def AlliFFbuild_squad_exit(key, iv):
     return AlliFFgenerate_packet(AlliFFcreate_proto(fields).hex(), '0515', key, iv)
 
 
-def AlliFFbuild_voice_redirect(uid: str, region_id: int, region_prefix: str = "ME", ext_region: str = "me") -> bytes:
+def AlliFFbuild_voice_redirect(uid: str, region_id: int, region_prefix: str = "PK", ext_region: str = "pk") -> bytes:
     device_id = "FFD58FB4F76F648C2A5E21EBCFA3AAE81B4C9B7D97"
     region_str = f"{region_prefix}_{region_id}"
     field1 = (device_id + region_str).encode()
@@ -515,7 +515,7 @@ def _whisper_send_messages(self, team_id, sq, message, count):
         sock = socket.create_connection((resolved, int(port)), timeout=10)
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
         sock.settimeout(15)
-        sock.send(bytes.fromhex(build_me_chat_token(self.AccounT_Uid, self.JwT_ToKen, self.server_time, self.key, self.iv)))
+        sock.send(bytes.fromhex(build_pk_chat_token(self.AccounT_Uid, self.JwT_ToKen, self.server_time, self.key, self.iv)))
         time.sleep(0.8)
         try:
             resp = sock.recv(1024)
@@ -530,7 +530,7 @@ def _whisper_send_messages(self, team_id, sq, message, count):
                 if stop_ka.is_set():
                     break
                 try:
-                    sock.send(bytes.fromhex(ME_KEEPALIVE_HEX))
+                    sock.send(bytes.fromhex(PK_KEEPALIVE_HEX))
                 except Exception:
                     break
         threading.Thread(target=ka, daemon=True).start()
@@ -691,7 +691,7 @@ except Exception:
 
 
 
-ME_KEEPALIVE_HEX = "0219"
+PK_KEEPALIVE_HEX = "0219"
 
 VOICE_TS_STEP = 960
 
@@ -860,7 +860,7 @@ def build_accept_invite_payload(recipient_id, group_id):
     inner_9 += _pb_int_field(10, 1)
     inner_9 += _pb_str_field(11, "0362625351")
 
-    inner_11 = _pb_str_field(1, "IDC3") + _pb_int_field(2, 107) + _pb_str_field(3, "ME")
+    inner_11 = _pb_str_field(1, "IDC3") + _pb_int_field(2, 107) + _pb_str_field(3, "PK")
     inner_20 = _pb_int_field(1, 21)
     inner_27 = _pb_int_field(1, 2) + _pb_int_field(2, 4)
 
@@ -1131,12 +1131,12 @@ _VERSION_CONFIG_CACHE = None
 _VERSION_CONFIG_LOCK = threading.Lock()
 
 
-def version_config(region_pref="ME"):
+def version_config(region_pref="PK"):
     global _VERSION_CONFIG_CACHE
     with _VERSION_CONFIG_LOCK:
         if _VERSION_CONFIG_CACHE is not None:
             return _VERSION_CONFIG_CACHE
-        region_pref = "ME"
+        region_pref = "PK"
         try:
             app_version = "1.134.21"
             try:
@@ -1148,7 +1148,7 @@ def version_config(region_pref="ME"):
             api_url = (
                 f"https://version.ggwhitehawk.com/live/ver.php?version={app_version}"
                 f"&lang={lang}&device=android&channel=android&appstore=googleplay"
-                "&region=ME&whitelist_version=1.3.0&whitelist_sp_version=1.0.0"
+                "&region=PK&whitelist_version=1.3.0&whitelist_sp_version=1.0.0"
             )
             r = requests.get(api_url, timeout=10)
             r.raise_for_status()
@@ -1203,11 +1203,11 @@ def get_access_token(uid, password):
 def build_majorlogin_payload(open_id, access_token, platform, client_version, device_info):
     try:
         if isinstance(device_info, dict):
-            reg = str(device_info.get("region") or "ME").upper()
+            reg = str(device_info.get("region") or "PK").upper()
             unique_device_id = str(device_info.get("unique_device_id") or f"Google|{uuid.uuid4()}")
             client_ip = str(device_info.get("client_ip") or f"41.235.{random.randint(1, 254)}.{random.randint(1, 254)}")
         else:
-            reg = "ME"
+            reg = "PK"
             unique_device_id = f"Google|{uuid.uuid4()}"
             client_ip = f"41.235.{random.randint(1, 254)}.{random.randint(1, 254)}"
         event_time = str(datetime.now())[:-7]
@@ -1470,7 +1470,7 @@ def get_proto_field(d, key, default=None):
     return default
 
 
-def build_me_chat_token(account_uid, jwt_token, timestamp, key, iv):
+def build_pk_chat_token(account_uid, jwt_token, timestamp, key, iv):
     account_hex = f"{int(account_uid):x}"
     if len(account_hex) > 16:
         raise ValueError("UID hex too long")
@@ -1486,7 +1486,7 @@ def build_me_chat_token(account_uid, jwt_token, timestamp, key, iv):
     return f"8615{account_hex}{timestamp_hex}00000{token_size}{encrypted}"
 
 
-def build_me_online_token(account_uid, jwt_token, timestamp, key, iv):
+def build_pk_online_token(account_uid, jwt_token, timestamp, key, iv):
     account_hex = f"{int(account_uid):x}"
     if len(account_hex) > 16:
         raise ValueError("UID hex too long")
@@ -1886,7 +1886,7 @@ class VoiceBot:
         self.iv = None
         self.JwT_ToKen = None
         self.AccounT_Uid = None
-        self.region = "ME"
+        self.region = "PK"
         self.server_time = None
         self.functional_addrs = None
         self.informational_addrs = None
@@ -1906,7 +1906,7 @@ class VoiceBot:
         self.DaTa2 = b""
         self.DaTa2_ts = 0
         self.region_prefix = "PK"
-        self.ext_region = "me"
+        self.ext_region = "pk"
         self._sdk_verify_domain = "ff.rtc.grtc.garenanow.com"
         self.voice_region_id = None
         self.chat_region_id = None
@@ -1984,8 +1984,8 @@ class VoiceBot:
         self.client_version = data['client_version']
         self.name = data.get('nickname') or self.name
         try:
-            self.chat_token = build_me_chat_token(self.AccounT_Uid, self.JwT_ToKen, self.server_time, self.key, self.iv)
-            self.online_token = build_me_online_token(self.AccounT_Uid, self.JwT_ToKen, self.server_time, self.key, self.iv)
+            self.chat_token = build_pk_chat_token(self.AccounT_Uid, self.JwT_ToKen, self.server_time, self.key, self.iv)
+            self.online_token = build_pk_online_token(self.AccounT_Uid, self.JwT_ToKen, self.server_time, self.key, self.iv)
         except Exception as e:
             self.login_error = f"token creation failed: {e}"
             return False
@@ -2230,7 +2230,7 @@ class VoiceBot:
                 self._ka_chat_stop = False
 
                 def _chat_keepalive(s=sock):
-                    ka_bytes = bytes.fromhex(ME_KEEPALIVE_HEX)
+                    ka_bytes = bytes.fromhex(PK_KEEPALIVE_HEX)
                     while not self._ka_chat_stop and self.alive:
                         time.sleep(3)
                         try:
@@ -2636,7 +2636,7 @@ class VoiceBot:
         self.login_error = "login failed"
         try:
 
-            vc = version_config(getattr(self, "region", "ME"))
+            vc = version_config(getattr(self, "region", "PK"))
             if vc is None:
                 self.login_error = "version/update config failed"
                 return None
@@ -2669,7 +2669,7 @@ class VoiceBot:
             aes_ak = major.aes_ak
             iv_i = major.iv_i
             server_time = major.server_time
-            region = major.region or "ME"
+            region = major.region or "PK"
             major_url = major.url
 
 
@@ -2768,7 +2768,7 @@ class VoiceBot:
 
                 self._ka_online_stop = False
                 def online_keepalive():
-                    ka_bytes = bytes.fromhex(ME_KEEPALIVE_HEX)
+                    ka_bytes = bytes.fromhex(PK_KEEPALIVE_HEX)
                     while not self._ka_online_stop:
                         time.sleep(3)
                         try:
