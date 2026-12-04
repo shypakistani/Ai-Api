@@ -3737,7 +3737,7 @@ class VoiceBot:
 def load_bot_accounts():
     accounts = [
         ("8527279984", "Rishu_40E6ECEAE215"), # هاد الحساب لازم يكون صديقك هوي يلي يستحيب بالفريق بس 
-        ("uid", "pass"),
+        ("8527402137", "Rishu_69EE724A11EB"),
         ("uid", "pass"),
         ("uid", "pass"),
     ]
