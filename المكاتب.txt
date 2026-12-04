@@ -1,0 +1,19 @@
+cd /root/B && python3 -m venv venv && ./venv/bin/pip install --upgrade pip && ./venv/bin/pip install requests urllib3 pycryptodome protobuf-decoder aiohttp google-play-scraper imageio-ffmpeg yt-dlp yt-dlp-ejs bgutil-ytdlp-pot-provider
+
+
+تفعيل venv 
+
+source venv/bin/activate
+
+
+تشغيل البوت 
+
+pm2 start main.py --interpreter python3 --name "a"
+
+الوغو 
+
+pm2 logs a
+
+اعادة التشغيل 
+
+pm2 restart a

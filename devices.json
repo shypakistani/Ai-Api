@@ -1,0 +1,15 @@
+{
+    "8527279984": {
+        "unique_device_id": "Google|d45d0a78-879c-4856-aaf5-fa3380be97d3",
+        "brand": "Vivo",
+        "model": "V2203",
+        "gpu_renderer": "Mali-G710",
+        "system_software": "Android OS 12 / API-31",
+        "screen_width": 1080,
+        "screen_height": 2400,
+        "screen_dpi": "414",
+        "memory": 3052,
+        "processor_details": "ARM64 FP ASIMD AES VMH | 2850 | 9",
+        "client_ip": "189.164.105.106"
+    }
+}
